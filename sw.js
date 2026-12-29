@@ -1,0 +1,6 @@
+const CACHE='heartstorm-invite-v2';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./game.enc'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(p=>new URL(p,self.registration.scope)));await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('heartstorm-invite-')&&name!==CACHE)await caches.delete(name);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||new URL(event.request.url).origin!==location.origin)return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE);if(event.request.mode==='navigate'){try{const response=await fetch(event.request);if(response.ok)return response}catch{}return await cache.match(new URL('./index.html',self.registration.scope))||Response.error()}const hit=await cache.match(event.request);if(hit)return hit;try{const response=await fetch(event.request);if(response.ok)await cache.put(event.request,response.clone());return response}catch{return Response.error()}})())});
