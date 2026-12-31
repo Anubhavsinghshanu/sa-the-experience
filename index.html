@@ -6,6 +6,7 @@ html,body{background:#0c0a15;color:#f9edff}body{background:radial-gradient(ellip
 <script src="./upgrade21.js" integrity="sha384-/ukLKu5vGFHe+XSi4amfHmt8B9fRqOYoEHedeUOeoMWgHeBdqd1O1T6ard644Wz1"></script>
 <script src="./upgrade22.js" integrity="sha384-XJAQKGDuPI3AGK6feNS61XWjJ31MSFXQ+8N295PLDAMXVDRrvBpmjoZI+JBBrEZ8"></script>
 <script src="./upgrade23.js" integrity="sha384-4D8UEReFkJQchXKnVm3mlXUaytmwXLjcOJRQn9FCqxfuSOjbOOnXcfk5QNbjWLTI"></script>
+<script src="./upgrade24.js" integrity="sha384-pqrWjCKhwwrjHEyxiPinkZQaV/t4Yozb6G9ogpxEAM6sfDDgO9W93phH4CAgMewV"></script>
 <script>
 (function(){
 'use strict';
@@ -24,7 +25,7 @@ async function unlock(k){
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12),additionalData:new TextEncoder().encode('heartstorm-pwa-v1')},key,raw.slice(12));
   try{localStorage.setItem(SLOT,k)}catch{}
   history.replaceState(null,'',location.pathname+location.search);
-  const html=upgrade23(await upgrade22(upgrade21(upgrade20(upgrade19(new TextDecoder().decode(plain)))),k));
+  const html=upgrade24(upgrade23(await upgrade22(upgrade21(upgrade20(upgrade19(new TextDecoder().decode(plain)))),k)));
   document.open();document.write(html);document.close();
  }catch(e){promptKey(e.message==='secure-context'?'The invite requires secure HTTPS hosting.':e.message==='download'?'Game download failed. Check your internet connection and try again.':'Could not unlock. Check that you copied the entire invite link, then try again.');}
 }
